@@ -8,7 +8,7 @@ import { FaDatabase } from "react-icons/fa";
 import { FiDownload, FiExternalLink, FiZap, FiTarget, FiArrowUp } from "react-icons/fi";
 
 // ---- Add your images here later (put files in /public) ----
-const PHOTO = ""; // e.g. "/naeem.png"  (transparent PNG looks best)
+const PHOTO = "./naeem.png"; // e.g. "/naeem.png"  (transparent PNG looks best)
 const LAPTOP_IMG = ""; // e.g. "/laptop.jpg"
 const PROJECT_IMGS = ["", "", ""]; // optional card cover images
 
@@ -20,14 +20,18 @@ const skills = [
 ];
 
 const jobs = [
-  { co: "Quleep", role: "Full Stack Developer | Quleep Technologies Pvt Ltd", date: "Oct 2025 – Present", points: [
-    "Owned development and maintenance of design247pro.com, focusing on scalability and performance.",
-    "Developed design247 mobile app in React Native and deployed to Google Play Store.",
-    "Implemented real-time cost estimation, Cashfree payments and multi-vendor integrations." ] },
-  { co: "Intolap", role: "Full Stack Developer | Intolap Technologies Pvt Ltd", date: "Dec 2023 – Dec 2024", points: [
-    "Built admin dashboard with React.js, Material UI and Node.js.",
-    "Automated content publishing across 5 social platforms and enabled Razorpay payments.",
-    "Optimized MongoDB queries and integrated OpenAI APIs." ] },
+  {
+    co: "Quleep", role: "Full Stack Developer | Quleep Technologies Pvt Ltd", date: "Oct 2025 – Present", points: [
+      "Owned development and maintenance of design247pro.com, focusing on scalability and performance.",
+      "Developed design247 mobile app in React Native and deployed to Google Play Store.",
+      "Implemented real-time cost estimation, Cashfree payments and multi-vendor integrations."]
+  },
+  {
+    co: "Intolap", role: "Full Stack Developer | Intolap Technologies Pvt Ltd", date: "Dec 2023 – Dec 2024", points: [
+      "Built admin dashboard with React.js, Material UI and Node.js.",
+      "Automated content publishing across 5 social platforms and enabled Razorpay payments.",
+      "Optimized MongoDB queries and integrated OpenAI APIs."]
+  },
 ];
 
 const projects = [
@@ -42,24 +46,36 @@ const go = (id) => document.getElementById(id.toLowerCase())?.scrollIntoView({ b
 export default function Portfolio() {
   return (
     <div className="pf">
-      <style>{css}</style>
 
       <header className="nav">
         <div className="logo"><span className="logoMark">N</span><b>Naeem Akhter</b></div>
         <nav>{nav.map((n, i) => <a key={n} className={i === 0 ? "on" : ""} onClick={() => go(n)}>{n}</a>)}</nav>
-        <button className="btn sm">Download Resume <FiDownload /></button>
+        <a href="/Resume.pdf" download="Naeem_Resume.pdf" className="btn sm">Download Resume <FiDownload /></a>
       </header>
 
       <section id="home" className="hero">
         <div className="heroText">
           <p className="hello">Hello, I'm</p>
           <h1>Naeem <span className="g">Akhter</span></h1>
-          <h2>Full Stack <span className="g">MERN</span> Developer</h2>
+          <h2>Full Stack Developer</h2>
+          {/* <h2>Full Stack <span className="g">MERN</span> Developer</h2> */}
           <p className="lead">I build scalable and user-friendly web &amp; mobile applications<br />with modern technologies like React.js, Node.js, MongoDB and AWS.</p>
           <div className="row">
             <button className="btn" onClick={() => go("Projects")}>View My Work <FaArrowRight /></button>
-            <button className="btn ghost"><FaGithub size={20} /> GitHub</button>
-            <button className="btn ghost"><FaLinkedin size={20} /> LinkedIn</button>
+            <a
+              href="https://github.com/Naeem-Akhter11913"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn ghost"
+            >
+              <FaGithub size={20} /> GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/naeem-akhter"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn ghost"
+            ><FaLinkedin size={20} /> LinkedIn</a>
           </div>
         </div>
         <div className="heroArt">
@@ -141,7 +157,20 @@ export default function Portfolio() {
           </div>
         </div>
         <div className="cr">
-          <a className="round"><FaGithub size={22} /></a><a className="round"><FaLinkedin size={22} /></a><a className="round"><FaXTwitter size={20} /></a>
+          <a
+            href="https://github.com/Naeem-Akhter11913"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="round">
+            <FaGithub size={22} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/naeem-akhter"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="round">
+            <FaLinkedin size={22} />
+          </a>
           <button className="btn">Let's Talk <FaArrowRight /></button>
         </div>
       </section>
@@ -157,79 +186,3 @@ export default function Portfolio() {
 
 const Title = ({ children }) => <div className="title"><i />{children}</div>;
 const Stat = ({ icon, a, b }) => <div className="stat"><span className="ico">{icon}</span><div>{a}<br />{b}</div></div>;
-
-const css = `
-.pf{--g:#7ed321;--bg:#0b0f14;--bg2:#10151b;--card:#1a1f26;--line:#232a33;--mut:#b6bcc4;background:var(--bg);color:#fff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.pf *{box-sizing:border-box}.pf a{cursor:pointer;text-decoration:none;color:inherit}
-.pf .g{color:var(--g)}.pf .muted{color:var(--mut);line-height:1.6;font-size:15px}.pf .sub{margin:6px 0 22px;font-size:14px}
-.pf .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.pf .between{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.pf .btn{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#0b0f14;border:1.5px solid var(--g);font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;cursor:pointer}
-.pf .btn.sm{padding:9px 16px;font-size:12px;border-radius:999px}
-.pf .btn.ghost{background:transparent;color:#fff;border-color:#fff}
-.pf .btn.ghost.sm{color:var(--g);border-color:var(--g);padding:9px 16px}
-.pf .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(11,15,20,.92);backdrop-filter:blur(8px)}
-.pf .logo{display:flex;align-items:center;gap:10px;font-size:15px}
-.pf .logoMark{display:grid;place-items:center;width:34px;height:30px;color:var(--g);font-weight:900;font-size:26px;font-style:italic}
-.pf .nav nav{display:flex;gap:36px;font-size:13px}
-.pf .nav nav a{padding:6px 0;color:#e4e6e9}.pf .nav nav a.on{color:var(--g);border-bottom:2px solid var(--g)}
-.pf .hero{position:relative;display:flex;justify-content:space-between;align-items:center;padding:30px 40px 0;min-height:400px;background:radial-gradient(900px 400px at 80% 100%,rgba(126,211,33,.18),transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
-.pf .heroText{max-width:560px;padding-bottom:50px;z-index:2}
-.pf .hello{font-size:18px;margin:0 0 4px}
-.pf h1{font-size:64px;line-height:1.05;margin:0;font-weight:800}
-.pf h2{font-size:34px;font-weight:400;margin:6px 0 24px}.pf h2 .g{font-weight:700}
-.pf .lead{color:#e4e6e9;line-height:1.6;font-size:15px;margin:0 0 28px}
-.pf .heroArt{position:relative;width:520px;height:400px;align-self:flex-end}
-.pf .slab{position:absolute;right:110px;top:50px;width:240px;height:350px;background:linear-gradient(160deg,#8be83a,#5fbf1f);border-radius:40px 70px 0 0;transform:skewX(-8deg)}
-.pf .me{position:absolute;right:60px;bottom:0;height:100%;max-width:340px;object-fit:contain}
-.pf .me.ph{display:grid;place-items:center;width:300px;height:340px;bottom:0;border:2px dashed rgba(255,255,255,.4);border-radius:24px 24px 0 0;color:#fff;background:rgba(0,0,0,.25);font-size:14px}
-.pf .script{position:absolute;right:0;top:30px;font-family:'Caveat','Brush Script MT',cursive;font-style:italic;font-size:26px;line-height:1.1;transform:rotate(-8deg);color:#fff}
-.pf .script i{display:block;width:80px;height:3px;background:var(--g);margin:6px 0 0 40px;border-radius:3px}
-.pf .sec{padding:42px 40px;border-bottom:1px solid var(--line)}
-.pf .title{display:flex;align-items:center;gap:14px;font-weight:600;font-size:18px;margin-bottom:8px}
-.pf .title i{display:block;width:36px;height:3px;background:var(--g);border-radius:3px}
-.pf .about{display:flex;justify-content:space-between;gap:40px;align-items:center;background:var(--bg2)}
-.pf .aboutText{max-width:430px}
-.pf .big{font-size:27px;line-height:1.25;margin:6px 0 16px;font-weight:700}
-.pf .stats{margin-top:22px;gap:28px;flex-wrap:nowrap}
-.pf .stat{display:flex;align-items:center;gap:10px;font-size:13px;color:#e4e6e9;line-height:1.35}
-.pf .ico{color:var(--g);font-size:30px;display:grid}
-.pf .laptop{width:min(450px,48%);aspect-ratio:450/215;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#1b2430,#0d1218) center/cover;padding:20px;overflow:hidden}
-.pf .laptop pre{margin:0;color:#8fd460;font-size:13px;line-height:1.6;font-family:Consolas,monospace}
-.pf .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.pf .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
-.pf .skill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:68px;font-size:13px;padding:10px 0}
-.pf .skill svg{flex:none}
-.pf .tl{position:relative;display:flex;flex-direction:column;gap:22px}
-.pf .tl:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:var(--g)}
-.pf .job{position:relative;display:grid;grid-template-columns:48px 130px 1fr auto;align-items:start;font-size:13px}
-.pf .dot{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--g);margin-top:4px;position:relative;z-index:1;box-shadow:0 0 0 3px rgba(126,211,33,.2)}
-.pf .co{font-size:22px;font-weight:600;padding-top:2px}
-.pf .jb b{font-size:13px}.pf .jb ul{margin:6px 0 0;padding-left:18px;color:#e4e6e9;line-height:1.65}
-.pf .date{color:#e4e6e9}
-.pf .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pf .proj{overflow:hidden}.pf .cover{height:150px}
-.pf .pbody{padding:14px 16px 16px;margin-top:-62px;position:relative;background:linear-gradient(180deg,transparent,rgba(10,13,18,.92) 35%)}
-.pf .pbody{padding-top:34px}
-.pf .pbody h4{margin:0;font-size:15px}.pf .pbody p{margin:6px 0 12px;font-size:12px;color:#d4d8dd;max-width:75%}
-.pf .top{align-items:center}
-.pf .tags{display:flex;gap:8px;flex-wrap:wrap}
-.pf .tags span{border:1px solid var(--g);color:#e8f5d9;font-size:11px;padding:4px 12px;border-radius:999px;background:rgba(126,211,33,.08)}
-.pf .contact{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding:34px 40px;background:radial-gradient(500px 160px at 0% 0%,rgba(126,211,33,.2),transparent 70%),var(--bg2)}
-.pf .contact h3{font-size:20px;margin:0 0 6px}.pf .contact .muted{font-size:13px;margin:0}
-.pf .info{margin-top:14px;gap:36px;font-size:13px}.pf .info span{display:flex;align-items:center;gap:10px}
-.pf .cr{display:flex;align-items:center;gap:16px;padding-left:40px;border-left:1px solid var(--g)}
-.pf .round{width:44px;height:44px;border-radius:50%;background:#262c34;display:grid;place-items:center}
-.pf footer{display:flex;justify-content:space-between;align-items:center;padding:12px 40px;font-size:11px;border-top:1px solid var(--line)}
-.pf footer nav{display:flex;gap:22px;align-items:center;color:#cfd3d8}
-.pf .up{width:34px;height:34px;border:1.5px solid var(--g);border-radius:50%;display:grid;place-items:center;color:var(--g);font-size:16px}
-@media(max-width:900px){
-.pf .nav nav{display:none}.pf .nav,.pf .hero,.pf .sec,.pf .contact,.pf footer{padding-left:20px;padding-right:20px}
-.pf .hero{flex-direction:column;align-items:flex-start}.pf h1{font-size:46px}.pf h2{font-size:26px}
-.pf .heroArt{width:100%;max-width:420px;align-self:center}.pf .slab{right:70px}.pf .me{right:40px}
-.pf .about{flex-direction:column;align-items:flex-start}.pf .laptop{width:100%}.pf .stats{flex-wrap:wrap}
-.pf .grid6{grid-template-columns:repeat(3,1fr)}.pf .grid3{grid-template-columns:1fr}
-.pf .job{grid-template-columns:30px 1fr;row-gap:6px}.pf .co{grid-column:2}.pf .jb{grid-column:2}.pf .date{grid-column:2}
-.pf .cr{border-left:0;padding-left:0}.pf footer{flex-direction:column;gap:10px}
-}
-`;
