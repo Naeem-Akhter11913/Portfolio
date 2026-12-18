@@ -19,20 +19,31 @@ const skills = [
   [SiRedux, "Redux Toolkit", "#764abc"], [FaGithub, "GitHub", "#fff"], [FaBitbucket, "Bitbucket", "#2684ff"],
 ];
 
+
 const jobs = [
   {
     co: "Quleep", role: "Full Stack Developer | Quleep Technologies Pvt Ltd", date: "Oct 2025 – Present", points: [
       "Owned development and maintenance of design247pro.com, focusing on scalability and performance.",
       "Developed design247 mobile app in React Native and deployed to Google Play Store.",
-      "Implemented real-time cost estimation, Cashfree payments and multi-vendor integrations."]
+      "Implemented real-time cost estimation, Cashfree payments and multi-vendor integrations.",
+      "Developed REST APIs using Node.js, Express.js and MongoDB.",
+      "Implemented product listing features with search, filtering, sorting and CSV export.",
+      "Integrated AWS services and optimized frontend application performance.",
+      "Managed application state using Redux Toolkit and implemented authentication and session validation."
+    ]
   },
   {
     co: "Intolap", role: "Full Stack Developer | Intolap Technologies Pvt Ltd", date: "Dec 2023 – Dec 2024", points: [
       "Built admin dashboard with React.js, Material UI and Node.js.",
       "Automated content publishing across 5 social platforms and enabled Razorpay payments.",
-      "Optimized MongoDB queries and integrated OpenAI APIs."]
+      "Optimized MongoDB queries and integrated OpenAI APIs.",
+      "Developed REST APIs using Express.js and implemented JWT authentication.",
+      "Integrated third-party APIs and handled backend service integrations.",
+      "Used Redux Toolkit for state management and improved application workflows."
+    ]
   },
 ];
+
 
 const projects = [
   { t: "Cric League", d: "Cricket League Management Platform with multi-role support.", tags: ["React.js", "Node.js", "MongoDB"], bg: "linear-gradient(180deg,#1c3b6b,#0d2144 60%,#2d6a2d)" },
